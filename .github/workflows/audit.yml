@@ -1,0 +1,37 @@
+name: Auditoria Estatica Preventiva (IEEE 1028)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  audit-quality:
+    name: Control de Calidad Estática
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Descargar Código Fuente
+      uses: actions/checkout@v3
+
+    - name: Configurar Entorno .NET 8
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: '8.0.x'
+
+    - name: Restaurar Dependencias
+      run: dotnet restore DemoAuditApp/DemoAuditApp.csproj
+
+    - name: Ejecutar Auditoría Estática Nativa (Analizadores como Errores)
+      run: |
+        dotnet build DemoAuditApp/DemoAuditApp.csproj --no-restore /p:TreatWarningsAsErrors=true
+
+    # PASO CRÍTICO PARA EVITAR EL "PERMISSION DENIED" EN LINUX
+    - name: Otorgar permisos de ejecución al script
+      run: chmod +x ./audit-script.ps1
+
+    - name: Ejecutar Script de Auditoría PowerShell Alternativo
+      if: always() # Se ejecuta para comprobar que el script corra en entornos Unix también
+      shell: pwsh
+      run: ./audit-script.ps1

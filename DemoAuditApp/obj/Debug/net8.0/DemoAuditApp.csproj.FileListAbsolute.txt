@@ -1,0 +1,4 @@
+D:\AuditoriaDeSistemas\auditoria-estatica\DemoAuditApp\obj\Debug\net8.0\DemoAuditApp.GeneratedMSBuildEditorConfig.editorconfig
+D:\AuditoriaDeSistemas\auditoria-estatica\DemoAuditApp\obj\Debug\net8.0\DemoAuditApp.AssemblyInfoInputs.cache
+D:\AuditoriaDeSistemas\auditoria-estatica\DemoAuditApp\obj\Debug\net8.0\DemoAuditApp.AssemblyInfo.cs
+D:\AuditoriaDeSistemas\auditoria-estatica\DemoAuditApp\obj\Debug\net8.0\DemoAuditApp.csproj.CoreCompileInputs.cache
